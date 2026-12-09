@@ -104,3 +104,48 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
   .institution-bar .content-width { padding-right: 48px; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+
+.navmenu a[aria-current="location"] {
+  background: #ffffff18;
+  color: #fff;
+  box-shadow: inset 3px 0 var(--gold);
+}
+
+.return-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #152b3d;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.return-top[hidden] { display: none; }
+.return-top:hover { background: #80531e; color: white; }
+.accordion-list summary:hover { background: #eee9de; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-arrival { animation: section-arrival 480ms ease-out both; }
+  .topic, .featured-project { transition: transform 180ms ease, box-shadow 180ms ease; }
+
+  @keyframes section-arrival {
+    from { opacity: .65; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (hover: hover) {
+  .topic:hover, .featured-project:hover {
+    box-shadow: 0 8px 20px #152b3d18;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .topic:hover, .featured-project:hover { transform: translateY(-3px); }
+}
