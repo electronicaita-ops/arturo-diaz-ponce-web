@@ -1,20 +1,20 @@
-for (const [groupIndex, group] of [...document.querySelectorAll('[data-year-tabs]')].entries()) {
-  const years = [...group.querySelectorAll(':scope > details')];
+for (const [groupIndex, group] of [...document.querySelectorAll('[data-record-tabs]')].entries()) {
+  const entries = [...group.querySelectorAll(':scope > details')];
   const tabList = document.createElement('div');
   tabList.className = 'year-tab-list';
   tabList.setAttribute('role', 'tablist');
-  tabList.setAttribute('aria-label', group.dataset.yearTabs);
+  tabList.setAttribute('aria-label', group.dataset.recordTabs);
 
   const panels = [];
-  const tabs = years.map((entry, index) => {
-    const year = entry.querySelector('summary').firstChild.textContent.trim();
+  const tabs = entries.map((entry, index) => {
+    const label = entry.querySelector('summary').firstChild.textContent.trim();
     const tab = document.createElement('button');
     const panel = document.createElement('div');
     tab.type = 'button';
-    tab.id = `year-tab-${groupIndex}-${year}`;
-    tab.textContent = year;
+    tab.id = `record-tab-${groupIndex}-${index}`;
+    tab.textContent = label;
     tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', `year-panel-${groupIndex}-${year}`);
+    tab.setAttribute('aria-controls', `record-panel-${groupIndex}-${index}`);
     panel.id = tab.getAttribute('aria-controls');
     panel.className = 'year-panel';
     panel.setAttribute('role', 'tabpanel');
