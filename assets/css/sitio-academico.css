@@ -55,11 +55,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; border: 0; border-radius: 50%; width: 44px; height: 44px; background: #152b3d; color: #fff; font-size: 1.35rem; }
 .content-width { width: min(calc(100% - 48px), 1120px); margin-inline: auto; }
-.institution-bar { background: white; border-bottom: 1px solid var(--line); }
+.institution-bar, .intro { background: #f0ede3; }
 .institution-bar .content-width { min-height: 74px; display: flex; align-items: center; gap: 25px; }
-.institution-bar img { width: 174px; max-width: 34vw; max-height: 37px; object-fit: contain; }
+.institution-bar img { mix-blend-mode: multiply; width: 174px; max-width: 34vw; max-height: 37px; object-fit: contain; }
 .institution-bar a + a img { width: 70px; height: 37px; }
-.intro { padding-block: clamp(55px, 8vw, 110px); background: #f0ede3; }
+.intro { padding-block: clamp(55px, 8vw, 110px); }
 .intro-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(25px, 6vw, 78px); }
 .intro-grid > div { container-type: inline-size; }
 .intro h1 { font-size: clamp(1.5rem, 4vw, 4.25rem); font-size: min(11.3cqi, 4.25rem); line-height: 1.04; margin: 12px 0 16px; letter-spacing: -.045em; }
