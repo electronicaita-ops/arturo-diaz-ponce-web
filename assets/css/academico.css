@@ -150,3 +150,36 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .topic:hover, .featured-project:hover { transform: translateY(-3px); }
 }
+
+.year-tab-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px 8px 0 0;
+  background: #152b3d;
+}
+
+.year-tab-list button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.year-tab-list button:hover { background: #ffffff24; }
+.year-tab-list button[aria-selected="true"] { background: #e7edf5; color: #152b3d; }
+.year-tab-list button:focus-visible { outline-offset: -3px; }
+
+.year-panel {
+  padding: clamp(10px, 2vw, 20px);
+  border-radius: 0 0 8px 8px;
+  background: #e7edf5;
+}
+
+.year-panel .records { display: grid; gap: 8px; margin: 0; }
+.year-panel .records li { border: 0; border-radius: 6px; background: #fff; }
