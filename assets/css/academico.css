@@ -22,7 +22,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .skip:focus { left: 10px; }
 .header { --background-color: #152b3d; border-right: 0; padding: 30px 24px; }
 .side-identity { padding: 12px 8px 19px; text-align: center; border-bottom: 1px solid #ffffff38; }
-.side-identity img { display: block; width: 86px; height: 86px; object-fit: cover; border-radius: 50%; margin: 0 auto 14px; border: 2px solid #ffffff60; }
+.side-identity img { display: block; width: 86px; height: 86px; object-fit: cover; object-position: center 24%; border-radius: 50%; margin: 0 auto 14px; border: 2px solid #ffffff60; }
 .side-identity a { display: block; color: #fff; font: 1.45rem/1.2 Georgia, serif; }
 .side-identity p { color: #d0dbe2; font-size: .82rem; margin: 6px 0 0; }
 .navmenu { padding-block: 12px; }
