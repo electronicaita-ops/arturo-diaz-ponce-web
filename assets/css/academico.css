@@ -52,7 +52,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   background: var(--gold);
   color: #152b3d;
 }
-.side-profiles a[href^="mailto:"] { font-size: 1.15rem; }
 body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; border: 0; border-radius: 50%; width: 44px; height: 44px; background: #152b3d; color: #fff; font-size: 1.35rem; }
 .content-width { width: min(calc(100% - 48px), 1120px); margin-inline: auto; }
 .institution-bar { background: white; border-bottom: 1px solid var(--line); }
