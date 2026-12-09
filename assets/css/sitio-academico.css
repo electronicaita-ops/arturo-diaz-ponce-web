@@ -48,7 +48,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: .78rem;
   font-weight: 700;
 }
-.side-profiles img { display: block; width: 24px; height: 24px; object-fit: contain; }
+.side-profiles img { display: block; width: 20px; height: 20px; object-fit: contain; }
 .side-profiles a:hover, .side-profiles a:focus-visible {
   background: var(--gold);
   color: #152b3d;
