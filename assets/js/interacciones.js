@@ -1,6 +1,8 @@
 const sectionLinks = [...document.querySelectorAll('#navmenu a[href^="#"]')];
 const sections = sectionLinks.map(link => document.querySelector(link.hash));
 const returnTop = document.querySelector('.return-top');
+const readingProgress = document.querySelector('.reading-progress');
+readingProgress.hidden = false;
 let activeSection;
 let pendingFrame;
 
@@ -13,7 +15,10 @@ function updateNavigation() {
     if (section.getBoundingClientRect().top <= marker) current = index;
   }
 
-  const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+  const scrollableHeight = document.documentElement.scrollHeight - innerHeight;
+  const remaining = scrollableHeight - scrollY;
+  const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollY / scrollableHeight)) : 0;
+  readingProgress.style.transform = `scaleX(${progress})`;
   if (scrollY > 0 && remaining <= 2) current = sections.length - 1;
 
   if (activeSection !== current) {
@@ -46,3 +51,49 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     reveal.observe(item);
   }
 }
+
+const publicationSearch = document.querySelector('.publication-search');
+const publicationQuery = publicationSearch.querySelector('input');
+const searchStatus = publicationSearch.querySelector('[role="status"]');
+const searchResults = publicationSearch.querySelector('ul');
+const publicationGroups = [...document.querySelectorAll('#publicaciones [data-record-tabs], #publicaciones .subheading')];
+
+function searchableText(value) {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es');
+}
+
+const publications = [...document.querySelectorAll('#publicaciones details')].flatMap(detail => {
+  const year = detail.querySelector('summary').firstChild.textContent.trim();
+  return [...detail.querySelectorAll('.records > li')].map(record => ({
+    record,
+    year,
+    text: searchableText(`${year} ${record.textContent}`),
+  }));
+});
+
+publicationQuery.addEventListener('input', () => {
+  const query = searchableText(publicationQuery.value).trim();
+  publicationGroups.forEach(group => { group.hidden = Boolean(query); });
+  searchResults.hidden = !query;
+  searchResults.replaceChildren();
+  searchStatus.textContent = '';
+  if (!query) {
+    scheduleNavigation();
+    return;
+  }
+
+  const terms = query.split(/\s+/);
+  const matches = publications.filter(publication => terms.every(term => publication.text.includes(term)));
+  for (const { record, year } of matches) {
+    const result = record.cloneNode(true);
+    const date = document.createElement('p');
+    date.className = 'record-meta';
+    date.textContent = year;
+    result.prepend(date);
+    searchResults.append(result);
+  }
+  searchStatus.textContent = matches.length === 1 ? '1 resultado' : `${matches.length} resultados`;
+  scheduleNavigation();
+});
+
+publicationSearch.hidden = false;

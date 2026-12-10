@@ -266,3 +266,39 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
 }
 
 .project-logos .project-logo-nissan { max-height: 40px; }
+
+.reading-progress {
+  position: fixed;
+  z-index: 1100;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #b98242;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.intro figure img, .topic, .featured-project { border-radius: 12px; }
+.intro figure img { box-shadow: 0 12px 28px #152b3d20; }
+
+.publication-search { margin-bottom: 20px; }
+.publication-search label { display: block; font-weight: 650; margin-bottom: 6px; }
+.publication-search input {
+  width: min(100%, 32rem);
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #9a8b76;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--default-color);
+  font: inherit;
+}
+.publication-search input:focus-visible { outline: 2px solid #80531e; outline-offset: 2px; }
+.publication-search [role="status"] { margin: 8px 0; }
+.publication-search [role="status"]:empty { display: none; }
+
+@media (max-width: 760px) {
+  .content-width { width: calc(100% - 32px); }
+  .year-tab-list button { padding-inline: 10px; }
+  .topic, .featured-project { padding: 15px; }
+}
