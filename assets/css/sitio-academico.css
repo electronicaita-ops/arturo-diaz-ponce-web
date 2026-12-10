@@ -55,10 +55,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; border: 0; border-radius: 50%; width: 44px; height: 44px; background: #152b3d; color: #fff; font-size: 1.35rem; }
 .content-width { width: min(calc(100% - 48px), 1120px); margin-inline: auto; }
-.institution-bar, .intro { background: #f0ede3; }
-.institution-bar .content-width { min-height: 74px; display: flex; align-items: center; gap: 25px; }
-.institution-bar img { mix-blend-mode: multiply; width: 174px; max-width: 34vw; max-height: 37px; object-fit: contain; }
-.institution-bar a + a img { width: 70px; height: 37px; }
+.intro { background: #f0ede3; }
 .intro { padding-block: clamp(18px, 2.5vw, 32px) clamp(55px, 8vw, 110px); }
 .intro-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: clamp(25px, 6vw, 78px); }
 .intro-grid > div { container-type: inline-size; }
@@ -101,7 +98,7 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
 @media (max-width: 760px) {
   .intro-grid, .two-columns, .three-columns, .featured-project { grid-template-columns: 1fr; }
   .intro figure { justify-self: start; }
-  .institution-bar .content-width { padding-right: 48px; gap: 14px; }
+  .intro { padding-block-start: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
 
