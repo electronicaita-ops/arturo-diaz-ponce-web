@@ -239,3 +239,32 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
   max-height: none;
   filter: brightness(.25);
 }
+
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.project-heading img {
+  width: 64px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.project-logos-single-row {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) repeat(3, minmax(0, 1fr));
+  column-gap: 10px;
+}
+
+.project-logos-single-row img { max-width: 100%; }
+.project-logos-single-row .project-logo-utsjr { width: 100%; max-width: 112px; }
+.project-logos-single-row .project-logo-utsjr img {
+  left: -7%;
+  top: 50%;
+  width: 258%;
+  max-width: none;
+  transform: translateY(-50%);
+}
