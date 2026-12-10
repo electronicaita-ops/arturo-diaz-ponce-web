@@ -66,6 +66,7 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
 .intro figure { margin: 0; width: min(82%, 320px); justify-self: end; }
 .intro figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
 .eyebrow { color: #79521f; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; font-size: .75rem; }
+.intro .intro-role { font-size: clamp(1rem, 1.6vw, 1.2rem); }
 .topic a, .featured-project a, .records a, .profile-list a, .site-footer a { text-decoration: underline; text-underline-offset: 3px; }
 .academic-section { padding-block: clamp(42px, 6vw, 80px); }
 .academic-section h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); margin-bottom: 22px; letter-spacing: -.03em; }
