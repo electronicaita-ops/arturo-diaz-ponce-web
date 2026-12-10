@@ -249,6 +249,8 @@ body > .header-toggle { position: fixed; top: 12px; right: 12px; z-index: 1200; 
   mix-blend-mode: multiply;
 }
 
+.project-heading .ministry-logo { width: clamp(104px, 12vw, 164px); max-width: 55%; }
+
 .project-logos-single-row {
   display: grid;
   grid-template-columns: minmax(0, .65fr) repeat(3, minmax(0, 1fr));
